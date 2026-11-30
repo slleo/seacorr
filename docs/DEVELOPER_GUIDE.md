@@ -3,8 +3,6 @@ Shipborne Marine Atmospheric Corrosion Monitoring System - Developer & Extension
 
 **Version 1.0.0** — Comprehensive architecture, configuration schema, plugin development, and verification procedures.
 
-*Alternative name: SeaCorr (Shipborne Environmental & Atmospheric Corrosion Monitor)*
-
 ---
 
 ## Table of Contents
@@ -59,21 +57,21 @@ seacorr/
 
 ## 2. Architecture Overview
 
-### 2.1 Three-Layer Design
+### Four-Layer Architecture
 
 ```
 ┌─────────────────────────────────────────────────┐
-│          PyQt5 GUI Layer                        │
-│  (Real-time plots, config editor, status)       │
+│ 1. Presentation Layer (PyQt5 GUI)               │
+│    (Real-time plots, config editor, status)     │
 ├─────────────────────────────────────────────────┤
-│          Acquisition & Persistence Layer        │
-│  (1 Hz polling, Faraday calculations,           │
-│   atomic CSV rotation, trajectory buffering)    │
+│ 2. Acquisition & Fusion Layer                   │
+│    (1 Hz polling, circular buffer, Faraday)     │
 ├─────────────────────────────────────────────────┤
-│          Hardware Abstraction Layer (HAL)       │
-│  (Modbus RTU framing, CRC-16, NMEA parsing)     │
-│  - SensorDriver plugins                         │
-│  - Serial port I/O (pyserial)                   │
+│ 3. Hardware Abstraction Layer (HAL)             │
+│    (Modbus RTU framing, CRC-16, NMEA parsing)   │
+├─────────────────────────────────────────────────┤
+│ 4. Persistence & Configuration Layer            │
+│    (Atomic CSV rotation, config.json manager)   │
 └─────────────────────────────────────────────────┘
 ```
 
@@ -85,7 +83,7 @@ seacorr/
 | **Polling Cycle** | 1 Hz fixed-rate loop with retry logic and fault handling |
 | **Slave Address** | Modbus device ID (0–255), configured in `config.json` |
 | **Register** | 16-bit addressable memory location on slave |
-| **CRC-16-CCITT** | Checksum validation on every RTU frame |
+| **CRC-16 (Modbus)** | Standard Modbus RTU checksum validation on every frame |
 | **Faraday's Law** | $v = \frac{I \cdot M}{n \cdot F \cdot \rho}$ (corrosion rate from current) |
 
 ---
@@ -246,7 +244,7 @@ Streams 13 channels at 1 Hz with synthetic WGS84 trajectory.
 ### 5.3 Reproduce Statistical Benchmark
 
 ```bash
-cd tests
+cd data/samples
 python analysis_script.py
 ```
 

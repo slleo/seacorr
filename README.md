@@ -1,16 +1,15 @@
 # SeaCorr
 **Shipborne Marine Atmospheric Corrosion Monitoring System**
 
-**An open-source, cross-platform shipborne software platform for real-time multi-method marine atmospheric corrosion monitoring.**
+**An open-source shipborne software platform for real-time multi-method marine atmospheric corrosion monitoring.**
 
-*Also known as: SeaCorr (Shipborne Environmental & Atmospheric Corrosion Monitor)*
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Python 3.8+](https://img.shields.io/badge/python-3.8+-blue)](https://python.org)
 [![Tests](https://img.shields.io/badge/tests-36%2F36%20passing-brightgreen)](#running-automated-tests)
-[![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS-blue)]()
+[![Platform](https://img.shields.io/badge/Windows_10_11)]()
 
-**SeaCorr** (Shipborne Environmental & Atmospheric Corrosion Monitor) is a non-blocking, multi-threaded desktop application built in Python 3.8+ and PyQt5. Over Modbus RTU and NMEA 0183 protocols, it synchronizes electrical resistance (ER), electrochemical impedance spectroscopy (EIS), and galvanic current measurements with dual-constellation GNSS positioning (WGS84) and meteorological context in real-time.
+**SeaCorr** (*Shipborne Marine Atmospheric Corrosion Monitoring System*) is a non-blocking, multi-threaded desktop application built in Python 3.8+ and PyQt5. Over Modbus RTU and NMEA 0183 protocols, it synchronizes electrical resistance (ER), electrochemical impedance spectroscopy (EIS), and galvanic current measurements with dual-constellation GNSS positioning (WGS84) and meteorological context in real-time.
 
 ## 🌊 Key Features
 
@@ -37,7 +36,7 @@
 
 ### Installation
 
-Clone the repository and install dependencies in a clean Python 3.8+ environment (Windows 10/11, Linux, or macOS):
+Clone the repository and install dependencies in a clean Python 3.8+ environment (Windows 10/11):
 
 ```bash
 git clone https://github.com/slleo/seacorr.git
@@ -89,7 +88,7 @@ pytest tests/ -v --cov=main --cov-report=html
 To re-generate the multi-panel time-series and thermal-corrosion regression analysis ($r \approx 0.73, p < 0.001$) from the synthetic benchmark dataset:
 
 ```bash
-cd tests
+cd data/samples
 python analysis_script.py
 ```
 
@@ -156,7 +155,9 @@ seacorr/
 ├── data/                     # All data storage (output location)
 │   ├── logs/                # CSV acquisition logs (hourly/daily rotation)
 │   ├── trajectories/        # GNSS trajectory records
-│   └── samples/             # Reference/sample data
+│   └── samples/             # Reference & reproducibility data
+│       ├── analysis_script.py           # Reproduces Figure 4 statistical analysis (thermal-corrosion coupling)
+│       └── synthetic_trial_504h.csv     # Calibrated 504-hour synthetic benchmark dataset
 │
 ├── resources/               # Static assets
 │   ├── icons/              # UI icons (_app_icon.ico, etc.)
@@ -215,7 +216,6 @@ For shipboard deployments with actual Modbus RTU sensors:
 | Document | Purpose |
 |----------|---------|
 | [Developer Guide](docs/DEVELOPER_GUIDE.md) | API contracts, plugin development, testing procedures |
-| [Testing README](testing/README.md) | Fault-injection test execution and benchmarking |
 | Inline docstrings | Function-level API documentation (Python 3.8+ PEP 257 compliant) |
 
 ---
@@ -226,8 +226,7 @@ If SeaCorr is used in research, please cite:
 
 ```bibtex
 @article{SeaCorr2026,
-  title   = {SeaCorr: An open-source shipborne platform for real-time multi-method 
-             marine atmospheric corrosion monitoring},
+  title   = {SeaCorr: An open-source shipborne marine atmospheric corrosion monitoring system},
   journal = {SoftwareX},
   year    = {2026},
   volume  = {X},
@@ -243,7 +242,7 @@ If SeaCorr is used in research, please cite:
 
 | Component | Requirement |
 |-----------|-------------|
-| **OS** | Windows 10/11, Ubuntu 18.04+, macOS 10.14+ |
+| **OS** | Windows 10/11 |
 | **Python** | 3.8, 3.9, 3.10, 3.11, 3.12 |
 | **RAM** | ≥ 512 MB (GUI with 504-hour dataset: ≤ 180 MB) |
 | **Disk** | ≥ 100 MB (source + dependencies) |

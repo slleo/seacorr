@@ -1,7 +1,7 @@
 {
   "app.name": "随船海洋大气腐蚀多方法实时监测系统 (SeaCorr)",
   "app.name_en": "Shipborne Marine Atmospheric Corrosion Monitoring System",
-  "app.org": "中国科学院宁波材料技术与工程研究所",
+  "app.org": "SeaCorr",
   "status.standby": "待机",
   "status.monitoring": "监测中",
   "status.demo_monitoring": "演示监测",
