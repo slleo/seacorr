@@ -7,7 +7,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Python 3.8+](https://img.shields.io/badge/python-3.8+-blue)](https://python.org)
 [![Tests](https://img.shields.io/badge/tests-36%2F36%20passing-brightgreen)](#running-automated-tests)
-[![Platform](https://img.shields.io/badge/Windows_10_11)]()
+[![Platform](https://img.shields.io/badge/platform-Windows_10_11-blue)]()
 
 **SeaCorr** (*Shipborne Marine Atmospheric Corrosion Monitoring System*) is a non-blocking, multi-threaded desktop application built in Python 3.8+ and PyQt5. Over Modbus RTU and NMEA 0183 protocols, it synchronizes electrical resistance (ER), electrochemical impedance spectroscopy (EIS), and galvanic current measurements with dual-constellation GNSS positioning (WGS84) and meteorological context in real-time.
 
