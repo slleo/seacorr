@@ -1,0 +1,113 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+*.cover
+.hypothesis/
+
+# Virtual environments
+venv/
+ENV/
+env/
+.venv
+
+# IDE & Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+*.sublime-project
+*.sublime-workspace
+.vim/
+
+# Project-specific temporary files
+*.spec
+update_paths.py
+verify_*.py
+run.cmd
+GITHUB_CLEANUP_GUIDE.md
+
+# Large data files (optional - uncomment if needed)
+# resources/maps/*.shp
+# resources/maps/*.shx
+# resources/maps/*.dbf
+# resources/maps/*.prj
+
+# Sensitive data (optional - uncomment if needed)
+realdata/
+softwarex/
+
+# Runtime data (but keep example data)
+data/logs/*.csv
+!data/logs/example_*.csv
+!data/logs/*.csv.sample
+
+# Local configuration overrides
+config.local.json
+
+# System-specific files
+.env.local
+.env.*.local
+
+# Miscellaneous
+*.log
+*.pot
+*.mo
+.webassets-cache
+instance/
+.pytest_cache/
+.scrapy
+
+# mypy
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Pyre type checker
+.pyre/
+
+# OS-specific
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+desktop.ini
+
+# Package manager lock files (optional)
+# poetry.lock
+# Pipfile.lock
+
+# Build outputs from PyInstaller
+*.manifest
+*.spec
+onefile/
+onedr/
