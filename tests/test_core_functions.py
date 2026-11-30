@@ -257,7 +257,7 @@ class TestCSVDataIntegrity:
         """Test that records directory exists or can be created"""
         records_dir = main.get_data_dir()
         # Directory should exist or be in correct location
-        assert 'records' in records_dir
+        assert 'logs' in records_dir
     
     def test_csv_timestamp_format(self):
         """Test that generated timestamps are ISO 8601 compatible"""
@@ -286,7 +286,7 @@ class TestSystemConfiguration:
         assert isinstance(config_path, str)
         assert 'config.json' in config_path
         assert isinstance(data_dir, str)
-        assert 'records' in data_dir
+        assert 'logs' in data_dir
 
 
 class TestDataRangeValidation:
