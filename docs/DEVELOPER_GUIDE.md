@@ -48,7 +48,7 @@ seacorr/
 │   └── DEVELOPER_GUIDE.md             # This document
 │
 ├── softwarex/
-│   └── manuscript.md                  # Peer-reviewed journal article
+│   └── manuscript.md                  # Journal manuscript
 │
 └── i18n/                              # Internationalization files
 ```

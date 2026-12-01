@@ -157,6 +157,7 @@ seacorr/
 │   ├── trajectories/        # GNSS trajectory records
 │   └── samples/             # Reference & reproducibility data
 │       ├── analysis_script.py           # Reproduces Figure 4 statistical analysis (thermal-corrosion coupling)
+│       ├── generate_synthetic_data.py   # Generates the calibrated 504-hour synthetic benchmark dataset
 │       └── synthetic_trial_504h.csv     # Calibrated 504-hour synthetic benchmark dataset
 │
 ├── resources/               # Static assets
@@ -178,7 +179,7 @@ seacorr/
 │   └── DEVELOPER_GUIDE.md   # API & plugin development guide
 │
 ├── softwarex/              # Peer-reviewed journal submission artifacts
-│   └── manuscript.md        # Published article
+│   └── manuscript.md        # Journal manuscript
 │
 └── i18n/                   # Internationalization (en_US, zh_CN)
 ```
@@ -285,7 +286,7 @@ Bug reports, feature requests, and pull requests are welcome. Before submitting:
 
 | Version | Release Date | Key Additions |
 |---------|--------------|---------------|
-| 1.0.0 | 2026-Q1 | Initial release with ER/EIS/galvanic fusion, WGS84 mapping, fault-tolerant CSV persistence |
+| 1.0.0 | 2026-Q4 | Initial release with ER/EIS/galvanic fusion, WGS84 mapping, fault-tolerant CSV persistence |
 
 ---
 
