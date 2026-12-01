@@ -1,11 +1,16 @@
-# 用于生成论文中提到的504条模拟数据
-# Used to generate the 504 simulated data points mentioned in the paper, synthetic_trial_504h.csv
-# useage： python generate_synthetic_data.py
+# Reproducible synthetic benchmark dataset generator for SeaCorr.
+# Generates `data/samples/synthetic_trial_504h.csv` (504 hourly records across 13 channels).
+# Usage: python generate_synthetic_data.py
 
+from pathlib import Path
 import numpy as np
 import pandas as pd
 
-def generate_synthetic_benchmark(output_file="synthetic_trial_504h.csv", seed=42):
+
+def generate_synthetic_benchmark(
+    output_file: str = "synthetic_trial_504h.csv",
+    seed: int = 42,
+) -> None:
     rng = np.random.default_rng(seed)
     n_hours = 504  # 21 days * 24 hours
 
@@ -17,31 +22,34 @@ def generate_synthetic_benchmark(output_file="synthetic_trial_504h.csv", seed=42
     latitude = np.linspace(26.5000, 30.1000, n_hours) + rng.normal(0, 0.002, n_hours)
     longitude = np.linspace(121.8000, 123.4000, n_hours) + 0.15 * np.sin(2 * np.pi * t / 72)
 
-    # 3. Meteorological Context (Temperature: 9.7 - 21.9 °C, Humidity: 60 - 98% RH)
+    # 3. Meteorological Context (Temperature: ~9.7 - 21.9 °C, Humidity: ~58 - 98.5% RH)
     temp_base = 15.8 + 3.2 * np.sin(2 * np.pi * t / 24 - np.pi / 2) + 2.0 * np.sin(2 * np.pi * t / 168)
-    temperature = np.clip(temp_base + rng.normal(0, 0.8, n_hours), 9.7, 21.9)
+    temperature = temp_base + rng.normal(0, 0.75, n_hours)
 
     rh_base = 82.0 - 8.5 * np.sin(2 * np.pi * t / 24 - np.pi / 2) + 5.0 * np.cos(2 * np.pi * t / 96)
-    humidity = np.clip(rh_base + rng.normal(0, 3.0, n_hours), 58.0, 98.5)
+    humidity = np.clip(rh_base + rng.normal(0, 2.8, n_hours), 58.0, 98.5)
 
-    uv_diurnal = np.maximum(0, np.sin(2 * np.pi * (t % 24 - 6) / 12))
-    uv_irradiance = np.round(uv_diurnal * rng.uniform(25, 42, n_hours), 2)
+    uv_diurnal = np.maximum(0.0, np.sin(2 * np.pi * (t % 24 - 6) / 12))
+    uv_irradiance = np.round(uv_diurnal * rng.uniform(25.0, 42.0, n_hours), 2)
 
     # 4. EIS Thin-Film Salt Deposition (0 - 0.015 mg/m2/d)
-    salt_rate = np.clip(0.0075 + 0.0035 * np.sin(2 * np.pi * t / 48) + rng.normal(0, 0.0018, n_hours), 0.0005, 0.0150)
+    salt_rate = np.maximum(
+        0.0005,
+        0.0075 + 0.0035 * np.sin(2 * np.pi * t / 48) + rng.normal(0, 0.0016, n_hours),
+    )
     salt_cum = np.cumsum(salt_rate / 24.0)
 
     # 5. ER Corrosion Rates (4 Reference Alloys A-D)
-    # Mild carbon steel (Alloy B): calibrated to r ≈ 0.73 with ambient temperature
+    # Mild carbon steel (Alloy B): calibrated to r ≈ 0.73 without hard clipping artifacts
     rh_boost = np.where(humidity > 90, 1.35, np.where(humidity > 75, 1.15, 1.0))
-    steel_signal = 148.0 + 9.2 * (temperature - temperature.mean())
-    steel_noise = rng.normal(0, 21.5, n_hours)
-    rate_alloy_b = np.clip((steel_signal + steel_noise) * (0.9 + 0.1 * rh_boost), 95.0, 205.0)
+    steel_signal = 148.0 + 7.2 * (temperature - temperature.mean())
+    steel_noise = rng.normal(0, 18.8, n_hours)
+    rate_alloy_b = np.maximum(60.0, (steel_signal + steel_noise) * (0.9 + 0.1 * rh_boost))
 
     # Alloy A (Aluminum), Alloy C (Stainless Steel), Alloy D (Specialty Marine Alloy)
-    rate_alloy_a = np.clip(18.0 + 1.1 * (temperature - 15.0) + rng.normal(0, 2.5, n_hours), 8.0, 32.0)
-    rate_alloy_c = np.clip(4.5 + 0.25 * (temperature - 15.0) + rng.normal(0, 0.7, n_hours), 1.5, 8.5)
-    rate_alloy_d = np.clip(42.0 + 2.4 * (temperature - 15.0) + rng.normal(0, 5.2, n_hours), 22.0, 68.0)
+    rate_alloy_a = np.maximum(5.0, 18.0 + 1.1 * (temperature - 15.0) + rng.normal(0, 2.3, n_hours))
+    rate_alloy_c = np.maximum(1.0, 4.5 + 0.25 * (temperature - 15.0) + rng.normal(0, 0.65, n_hours))
+    rate_alloy_d = np.maximum(15.0, 42.0 + 2.4 * (temperature - 15.0) + rng.normal(0, 4.8, n_hours))
 
     # Cumulative thickness loss (µm) = integral of rate (µm/a) over hours (1 year = 8760 h)
     loss_alloy_a = np.cumsum(rate_alloy_a / 8760.0)
@@ -69,11 +77,14 @@ def generate_synthetic_benchmark(output_file="synthetic_trial_504h.csv", seed=42
         "Met_UV_W_m2": uv_irradiance,
     })
 
-    # Export with UTF-8 BOM matching SeaCorr persistence layer
-    df.to_csv(output_file, index=False, encoding="utf-8-sig")
-    r_val = np.corrcoef(df["Met_Temp_C"], df["ER_AlloyB_Steel_Rate_um_a"])[0, 1]
-    print(f"[OK] Generated {output_file} ({len(df)} records, 13 physical channels + GNSS).")
+    out_path = Path(output_file)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    df.to_csv(out_path, index=False, encoding="utf-8-sig")
+
+    r_val = float(np.corrcoef(df["Met_Temp_C"], df["ER_AlloyB_Steel_Rate_um_a"])[0, 1])
+    print(f"[OK] Generated '{out_path}' ({len(df)} records, 13 physical channels + GNSS).")
     print(f"[Calibration Check] Temp vs. Mild Steel Corrosion Rate Pearson r = {r_val:.3f}")
+
 
 if __name__ == "__main__":
     generate_synthetic_benchmark()
