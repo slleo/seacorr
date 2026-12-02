@@ -239,16 +239,22 @@ pytest tests/ --cov=main --cov-report=html
 python main.py --demo
 ```
 
-Streams 13 channels at 1 Hz with synthetic WGS84 trajectory.
+Streams 13 channels at 1 Hz with a 504-point synthetic WGS84 trajectory (decimated to ~400 points for display). The synthetic benchmark dataset is calibrated with:
+- **Ambient temperature**: $9.7$–$21.9\,^\circ\text{C}$ with diurnal variation
+- **Relative humidity**: $63$–$98.5\%$ RH with diurnal variation
+- **EIS salt deposition rate**: $0$–$0.015\,\text{mg/m}^2\cdot\text{d}$
+- **Mild steel corrosion rate**: temperature correlation $r \\approx 0.73$ (design target)
+- **Trajectory**: 504 hourly positions covering $26.5$–$30.1^\\circ\text{N}$, $121.8$–$123.4^\\circ\text{E}$ (East China Sea)
 
 ### 5.3 Reproduce Statistical Benchmark
 
 ```bash
 cd data/samples
-python analysis_script.py
+python generate_synthetic_data.py  # Generate or regenerate synthetic_trial_504h.csv
+python analysis_script.py           # Analyze the 504 hourly records
 ```
 
-Generates publication-ready figures from `synthetic_trial_504h.csv`.
+Generates publication-ready figures from `synthetic_trial_504h.csv`, confirming $r \\approx 0.73$ and $p < 0.001$ for the synthetic-dataset temperature–corrosion coupling.
 
 ---
 

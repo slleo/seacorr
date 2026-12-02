@@ -17,14 +17,14 @@
 
 * **Built-In Electrochemical Calculations** — Computes instantaneous corrosion rates via Faraday's law with 20+ built-in alloys (Fe, Cu, Al, Zn, Ni, Ti, Mg, carbon steel, SS-304, etc.) and custom elemental composition support.
 
-* **Unified WGS84 Geospatial Tracking** — Archives raw NMEA 0183 (`GGA`, `RMC`) coordinates verbatim in WGS84 and renders vessel trajectories natively using Cartopy (`PlateCarree` projection). Optional display-layer GCJ-02 alignment for regional Chinese basemaps.
+* **Unified WGS84 Geospatial Tracking** — Archives raw WGS84 coordinates (read via Modbus RTU register interface from a dual-constellation GPS/BeiDou module) verbatim in CSV and renders vessel trajectories natively using Cartopy (`PlateCarree` projection). Optional display-layer GCJ-02 alignment for regional Chinese basemaps.
 
 * **Fault-Tolerant Hardware Communication** — Features a finite-state Modbus RTU polling scheduler with:
   - CRC-16 validation on every frame
-  - Automatic timeout retry (< 1.0 s recovery latency)
-  - Physical range validation (-40 to +80°C, 0–100% RH)
-  - Atomic daily/hourly UTF-8 BOM CSV rotation with 100% write atomicity
-  - Transparent `NaN` channel flagging on sensor errors
+  - Deadline-based timeout detection with transparent `NaN` channel flagging
+  - CSV column-count consistency checks
+  - Daily-rotated UTF-8 BOM CSV persistence
+  - On-demand plot decimation for multi-week deployments
 
 * **Hardware-Free Sandbox (`--demo`)** — Includes a virtual serial bus simulator and calibrated 504-hour synthetic benchmark dataset for reproducible testing without physical sensors.
 
@@ -57,7 +57,13 @@ Launch the GUI without physical sensors:
 python main.py --demo
 ```
 
-The virtual serial bus streams 13 calibrated multi-method channels (ER, EIS, meteorological) and a 200-point synthetic WGS84 vessel trajectory at 1 Hz. Demonstrates the full acquisition pipeline and CSV export functionality.
+The virtual serial bus streams 13 calibrated multi-method channels (ER, EIS, meteorological) and a 504-point synthetic WGS84 trajectory covering $26.5$–$30.1^\circ$N in the East China Sea (displayed with decimation for performance) at 1 Hz. The synthetic benchmark dataset is calibrated with:
+  * Ambient temperature: $9.7$–$21.9\,^\circ$C with diurnal cycles
+  * Relative humidity: $63$–$98.5\%$ RH with diurnal cycles  
+  * EIS salt deposition rate: $0$–$0.015\,\text{mg/m}^2\cdot\text{d}$
+  * Mild steel corrosion rate: temperature correlation $r \\approx 0.73$
+  
+The trajectory is entirely synthetic and is not derived from any recorded voyage.
 
 ### Running All Automated Tests
 
@@ -85,7 +91,7 @@ pytest tests/ -v --cov=main --cov-report=html
 
 ### Reproducing the 504-Hour Statistical Benchmark
 
-To re-generate the multi-panel time-series and thermal-corrosion regression analysis ($r \approx 0.73, p < 0.001$) from the synthetic benchmark dataset:
+To regenerate the multi-panel time-series and thermal-corrosion regression analysis ($r \approx 0.73$ is a design target of the generator) from the synthetic benchmark dataset:
 
 ```bash
 cd data/samples

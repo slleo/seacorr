@@ -1228,7 +1228,7 @@ class MapCanvas(FigureCanvas):
     def _fit_to_lons_lats(self, lons, lats):
         """按轨迹范围自动框选，短航迹保证最小跨度。"""
         if getattr(self, '_demo_route_active', False):
-            return   # demo mode: view is locked to North Pacific, don't auto-zoom
+            return   # demo mode: view is locked to the demo corridor, don't auto-zoom
         if not lons or not lats:
             self._set_world_view()
             return
@@ -1327,7 +1327,7 @@ class MapCanvas(FigureCanvas):
 
     def show_route_preview(self, waypoints):
         """Draw the planned great-circle route as a dashed line and zoom
-        the map to show the full Japan → Bering Sea corridor.
+        the map to the demo corridor.
         waypoints: list of (lat, lon) tuples.
         """
         if not waypoints or len(waypoints) < 2:
@@ -1394,18 +1394,17 @@ class MapCanvas(FigureCanvas):
             wp_lons, wp_lats, c='#64748B', s=40, zorder=4,
             marker='D', edgecolors='white', linewidths=0.8, **_tf
         )
-        # Fixed view: East China Sea (118°E) → Bering Sea (192°E = 168°W).
-        # Unwrapped longitude space keeps the antimeridian-crossing track continuous.
+        # Fixed view around the synthetic East China Sea demo corridor.
         self._demo_route_active = True
         self._auto_fit = False          # prevent trail auto-zoom from overriding
         if HAS_CARTOPY and self.proj is not None and not self._has_local_basemap:
             try:
-                self.ax.set_extent([115, 198, 23, 65], crs=self.proj)
+                self.ax.set_extent([118, 127, 24, 32], crs=self.proj)
             except Exception:
-                self.ax.set_xlim(115, 198); self.ax.set_ylim(23, 65)
+                self.ax.set_xlim(118, 127); self.ax.set_ylim(24, 32)
         else:
-            self.ax.set_xlim(115, 198)
-            self.ax.set_ylim(23, 65)
+            self.ax.set_xlim(118, 127)
+            self.ax.set_ylim(24, 32)
         self._schedule_draw()
 
     def resizeEvent(self, event):
@@ -5301,27 +5300,24 @@ class GPSMainWindow(QMainWindow):
                 time.sleep(0.5)
         self.log_message(tr("log.read_loop_exit"))
 
-    # Voyage start epoch: vessel starts at 85% of the demo route
-    # 85% of 45 648 s ≈ 38 801 s elapsed at startup.
-    _DEMO_T0 = time.time() - 38_801.0
+    # Demo voyage start epoch: the vessel starts at 85% of the demo route.
+    _DEMO_T0 = time.time() - 21_930.0
 
-    # Route waypoints (lat, lon) for Japan → Bering Sea great-circle track.
-    # Vessel travels WP0 → WP1 → WP2 at a constant speed; positions are
-    # interpolated along the great-circle arc between consecutive waypoints
-    # so the rendered track looks like a natural ocean route.
+    # Synthetic demo track (lat, lon) in the East China Sea, matching the
+    # GNSS columns of data/samples/synthetic_trial_504h.csv (26.5-30.1 N,
+    # 121.8-123.4 E). It is not a recorded vessel track.
     _ROUTE_WPS = [
-        (29.5,   122.0),   # WP0: East China Sea, SE of Shanghai
-        (30.5,   130.5),   # WP1: south of Kyushu (Tokara Strait)
-        (33.5,   136.5),   # WP2: south of Kii Peninsula (Kuroshio)
-        (35.6,   141.0),   # WP3: off Boso Peninsula, Pacific entry
-        (42.1,   152.0),   # WP4: NW Pacific, NE of Japan
-        (56.0,  -168.8),   # WP5: Bering Sea entrance
+        (26.5, 121.8),   # WP0: start
+        (27.4, 122.3),
+        (28.3, 122.6),
+        (29.2, 123.0),
+        (30.1, 123.4),   # WP4: end
     ]
     # Great-circle distances (km) between consecutive waypoints
-    _ROUTE_SEG_KM = [826, 657, 474, 1194, 3189]
-    _ROUTE_TOTAL_KM = 6340.0
-    _ROUTE_SPEED_KMH = 500.0                   # demo speed (visually fast)
-    _ROUTE_DURATION_S = (_ROUTE_TOTAL_KM / _ROUTE_SPEED_KMH) * 3600.0  # ~45 648 s
+    _ROUTE_SEG_KM = [112, 104, 107, 107]
+    _ROUTE_TOTAL_KM = 430.0
+    _ROUTE_SPEED_KMH = 60.0                    # demo speed (faster than a real vessel)
+    _ROUTE_DURATION_S = (_ROUTE_TOTAL_KM / _ROUTE_SPEED_KMH) * 3600.0  # ~25,800 s
 
     @staticmethod
     def _slerp(lat0, lon0, lat1, lon1, frac):
@@ -5348,7 +5344,7 @@ class GPSMainWindow(QMainWindow):
         return lat_i, lon_i
 
     def _demo_gps(self, t=None):
-        """Return a simulated GPS fix along the Japan → Bering Sea route.
+        """Return a simulated GPS fix along the synthetic demo track.
 
         Position is interpolated on the great-circle arc so the track on
         the map forms a smooth, geographically realistic curved line.
@@ -5388,7 +5384,7 @@ class GPSMainWindow(QMainWindow):
         gps.latitude  = lat + jitter_lat
         raw_lon = lon + jitter_lon
         # Unwrap to [WP0_lon, WP0_lon+360) so longitude is monotone eastward
-        wp0_lon = self._ROUTE_WPS[0][1]   # 122.0 (East China Sea)
+        wp0_lon = self._ROUTE_WPS[0][1]
         while raw_lon < wp0_lon - 5:   raw_lon += 360
         while raw_lon > wp0_lon + 365: raw_lon -= 360
         gps.longitude = raw_lon
@@ -5522,7 +5518,7 @@ class GPSMainWindow(QMainWindow):
 
         # Always regenerate the full voyage history when demo starts.
         # Previous trail data (from a real run or prior demo) is discarded so
-        # the blue line always follows the demo route skirting south of Japan.
+        # the blue line always follows the synthetic demo track.
         TRAIL_PTS = 400
         elapsed_total = now - self._DEMO_T0   # seconds already sailed
         trail_dt = max(1.0, elapsed_total / TRAIL_PTS)
