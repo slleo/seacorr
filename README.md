@@ -59,7 +59,7 @@ python main.py --demo
 
 The virtual serial bus streams 13 calibrated multi-method channels (ER, EIS, meteorological) and a 504-point synthetic WGS84 trajectory covering $26.5$–$30.1^\circ$N in the East China Sea (displayed with decimation for performance) at 1 Hz. The synthetic benchmark dataset is calibrated with:
   * Ambient temperature: $9.7$–$21.9\,^\circ$C with diurnal cycles
-  * Relative humidity: $63$–$98.5\%$ RH with diurnal cycles  
+  * Relative humidity: $58$–$98.5\%$ RH with diurnal cycles  
   * EIS salt deposition rate: $0$–$0.015\,\text{mg/m}^2\cdot\text{d}$
   * Mild steel corrosion rate: temperature correlation $r \\approx 0.73$
   

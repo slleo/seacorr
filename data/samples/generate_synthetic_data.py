@@ -1,6 +1,19 @@
-# Reproducible synthetic benchmark dataset generator for SeaCorr.
-# Generates `data/samples/synthetic_trial_504h.csv` (504 hourly records across 13 channels).
+# SeaCorr Synthetic Benchmark Dataset Generator
+# Generates reproducible `data/samples/synthetic_trial_504h.csv` (504 hourly records, 13 physical channels).
+# 
+# Purpose: Provide a hardware-free, fully reproducible dataset for validating SeaCorr's 
+#   multi-method data acquisition pipeline and statistical analysis workflows without 
+#   requiring proprietary field data access.
+#
+# Dataset calibration targets (designed to replicate field deployment characteristics):
+#   - Ambient temperature: 9.7–21.9°C with diurnal cycles
+#   - Relative humidity: 58–98.5% RH with diurnal cycles
+#   - EIS salt deposition: 0–0.015 mg/m²·d
+#   - Mild steel (Q235) rate-temperature coupling: r ≈ 0.73, p < 0.001
+#   - WGS84 trajectory: 504 hourly positions (East China Sea)
+#
 # Usage: python generate_synthetic_data.py
+#        Output: synthetic_trial_504h.csv (504 rows × 16 columns)
 
 from pathlib import Path
 import numpy as np
@@ -39,14 +52,14 @@ def generate_synthetic_benchmark(
     )
     salt_cum = np.cumsum(salt_rate / 24.0)
 
-    # 5. ER Corrosion Rates (4 Reference Alloys A-D)
-    # Mild carbon steel (Alloy B): calibrated to r ≈ 0.73 without hard clipping artifacts
+    # 5. ER Corrosion Rates (4 Reference Alloys: Q235, 304SS, K145, 6061Al)
+    # Mild carbon steel (Q235, Alloy B): calibrated to r ≈ 0.73 without hard clipping artifacts
     rh_boost = np.where(humidity > 90, 1.35, np.where(humidity > 75, 1.15, 1.0))
     steel_signal = 148.0 + 7.2 * (temperature - temperature.mean())
     steel_noise = rng.normal(0, 18.8, n_hours)
     rate_alloy_b = np.maximum(60.0, (steel_signal + steel_noise) * (0.9 + 0.1 * rh_boost))
 
-    # Alloy A (Aluminum), Alloy C (Stainless Steel), Alloy D (Specialty Marine Alloy)
+    # Alloy A (6061Al, Aluminum), Alloy C (304SS, Stainless Steel), Alloy D (K145, Low-Alloy Steel)
     rate_alloy_a = np.maximum(5.0, 18.0 + 1.1 * (temperature - 15.0) + rng.normal(0, 2.3, n_hours))
     rate_alloy_c = np.maximum(1.0, 4.5 + 0.25 * (temperature - 15.0) + rng.normal(0, 0.65, n_hours))
     rate_alloy_d = np.maximum(15.0, 42.0 + 2.4 * (temperature - 15.0) + rng.normal(0, 4.8, n_hours))
