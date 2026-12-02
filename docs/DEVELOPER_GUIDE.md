@@ -1,5 +1,5 @@
 # SeaCorr
-Shipborne Marine Atmospheric Corrosion Monitoring System - Developer & Extension Guide
+Real-Time Shipborne Corrosion Monitoring Software - Developer & Extension Guide
 
 **Version 1.0.0** — Comprehensive architecture, configuration schema, plugin development, and verification procedures.
 

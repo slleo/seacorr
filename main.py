@@ -1,9 +1,9 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 """
-随船海洋大气腐蚀多方法实时监测系统 (SeaCorr)
+船载腐蚀实时监测软件 (SeaCorr)
 
-Shipborne Environmental & Atmospheric Corrosion Monitor
+Real-Time Shipborne Corrosion Monitoring Software
 
 本程序用于随船海洋大气腐蚀在线监测，支持电阻探针（CST4816）、
 电化学/老化监测（CST1808）及电流法传感器的数据采集与曲线显示。
@@ -38,8 +38,8 @@ except ImportError:
     wintypes = None
 
 # 基本配置
-APP_NAME = "随船海洋大气腐蚀多方法实时监测系统"
-APP_NAME_EN = "Shipborne Marine Atmospheric Corrosion Monitoring System"
+APP_NAME = "船载腐蚀实时监测软件"
+APP_NAME_EN = "Real-Time Shipborne Corrosion Monitoring Software"
 APP_SUBTITLE = "(SeaCorr)"
 MAX_TRAIL_POINTS = 5000
 MAX_CHART_RECORDS = 2000

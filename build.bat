@@ -1,5 +1,5 @@
 @echo off
-REM SeaCorr - Shipborne Marine Atmospheric Corrosion Monitoring System
+REM SeaCorr - Real-Time Shipborne Corrosion Monitoring Software
 REM Build script for PyInstaller packaging
 REM Usage: build.bat
 

@@ -1,5 +1,5 @@
 @echo off
-REM SeaCorr - Shipborne Marine Atmospheric Corrosion Monitoring System
+REM SeaCorr - Real-Time Shipborne Corrosion Monitoring Software
 REM Quick run script for development
 REM Usage: run.bat              (starts with actual serial connection)
 REM        run.bat --demo       (starts in demo mode with synthetic data)

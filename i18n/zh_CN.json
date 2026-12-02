@@ -1,6 +1,6 @@
 {
-  "app.name": "随船海洋大气腐蚀多方法实时监测系统 (SeaCorr)",
-  "app.name_en": "Shipborne Marine Atmospheric Corrosion Monitoring System",
+  "app.name": "船载腐蚀实时监测软件 (SeaCorr)",
+  "app.name_en": "Real-Time Shipborne Corrosion Monitoring Software",
   "app.org": "SeaCorr",
   "status.standby": "待机",
   "status.monitoring": "监测中",

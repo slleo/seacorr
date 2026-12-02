@@ -1,6 +1,6 @@
 {
-  "app.name": "Shipborne Marine Atmospheric Corrosion Monitoring System",
-  "app.name_en": "Shipborne Marine Atmospheric Corrosion Monitoring System",
+  "app.name": "Real-Time Shipborne Corrosion Monitoring Software",
+  "app.name_en": "Real-Time Shipborne Corrosion Monitoring Software",
   "app.org": "SeaCorr",
   "status.standby": "Standby",
   "status.monitoring": "Monitoring",

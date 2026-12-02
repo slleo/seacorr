@@ -1,7 +1,7 @@
 # SeaCorr
-**Shipborne Marine Atmospheric Corrosion Monitoring System**
+**Real-Time Shipborne Corrosion Monitoring Software**
 
-**An open-source shipborne software platform for real-time multi-method marine atmospheric corrosion monitoring.**
+**Open-source software for real-time shipborne corrosion monitoring.**
 
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
@@ -9,7 +9,7 @@
 [![Tests](https://img.shields.io/badge/tests-36%2F36%20passing-brightgreen)](#running-automated-tests)
 [![Platform](https://img.shields.io/badge/platform-Windows_10_11-blue)]()
 
-**SeaCorr** (*Shipborne Marine Atmospheric Corrosion Monitoring System*) is a non-blocking, multi-threaded desktop application built in Python 3.8+ and PyQt5. Over Modbus RTU and NMEA 0183 protocols, it synchronizes electrical resistance (ER), electrochemical impedance spectroscopy (EIS), and galvanic current measurements with dual-constellation GNSS positioning (WGS84) and meteorological context in real-time.
+**SeaCorr** (*Real-Time Shipborne Corrosion Monitoring Software*) is a non-blocking, multi-threaded desktop application built in Python 3.8+ and PyQt5. Over Modbus RTU and NMEA 0183 protocols, it synchronizes electrical resistance (ER), electrochemical impedance spectroscopy (EIS), and galvanic current measurements with dual-constellation GNSS positioning (WGS84) and meteorological context in real-time.
 
 ## 🌊 Key Features
 
@@ -227,7 +227,7 @@ If SeaCorr is used in research, please cite:
 
 ```bibtex
 @article{SeaCorr2026,
-  title   = {SeaCorr: An open-source shipborne marine atmospheric corrosion monitoring system},
+  title   = {SeaCorr: Open-source software for real-time shipborne corrosion monitoring},
   journal = {SoftwareX},
   year    = {2026},
   volume  = {X},
